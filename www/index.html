@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#cdeaff">
+  <title>Tuition Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✓</span><div><strong>Tuition Manager</strong><small>Personal workspace</small></div></div>
+      <nav id="sideNav">
+        <button class="nav-item active" data-page="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span>Home</span></button>
+        <button class="nav-item" data-page="calendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+        <button class="nav-item" data-page="tuitions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Tuitions</span></button>
+        <button class="nav-item" data-page="makeup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.7M20 3v4h-4"/></svg><span>Makeup Classes</span></button>
+        <button class="nav-item" data-page="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-note"><span class="dot"></span> All data stays on this device</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Dashboard</h1></div>
+        <button class="primary-btn" id="quickAdd">＋ Add tuition</button>
+      </header>
+      <section id="pageContent"></section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="active" data-page="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span>Home</span></button>
+    <button data-page="calendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+    <button data-page="tuitions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Tuitions</span></button>
+    <button data-page="makeup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.7M20 3v4h-4"/></svg><span>Makeup</span></button>
+    <button data-page="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span>Settings</span></button>
+  </nav>
+
+  <dialog id="tuitionDialog">
+    <form id="tuitionForm" method="dialog">
+      <div class="dialog-head"><div><h2 id="tuitionDialogTitle">Add tuition</h2></div><button type="button" class="icon-btn" data-close="tuitionDialog">×</button></div>
+      <input type="hidden" id="studentId">
+      <label>Student name <span class="required">*</span><input id="studentName" required maxlength="70" placeholder="e.g. Ayesha Rahman"></label>
+      <label>Weekly class days</label>
+      <div class="day-picker" id="dayPicker"></div>
+      <label>Class time <span class="muted">(optional)</span><input id="studentTime" type="time"></label>
+      <label>Additional notes <span class="muted">(optional)</span><textarea id="studentNotes" rows="3" placeholder="Any helpful notes..."></textarea></label>
+      <label class="switch-line"><input type="checkbox" id="studentActive" checked> Tuition is active</label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" data-close="tuitionDialog">Cancel</button><button class="primary-btn" type="submit">Save tuition</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="classDialog">
+    <form id="classForm" method="dialog">
+      <div class="dialog-head"><div><h2>Class details</h2></div><button type="button" class="icon-btn" data-close="classDialog">×</button></div>
+      <input type="hidden" id="classId">
+      <div id="classInfo" class="class-info"></div>
+      <label>Class status<select id="classStatus"><option>Pending</option><option>Completed</option><option>Missed</option><option>Cancelled</option></select></label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" data-close="classDialog">Close</button><button class="primary-btn" type="submit">Save status</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="makeupDialog">
+    <form id="makeupForm" method="dialog">
+      <div class="dialog-head"><div><h2>Schedule makeup</h2></div><button type="button" class="icon-btn" data-close="makeupDialog">×</button></div>
+      <input type="hidden" id="makeupOriginal">
+      <div id="makeupOriginalInfo" class="class-info"></div>
+      <label>Makeup date<input type="date" id="makeupDate" required></label>
+      <label>Makeup time <span class="muted">(optional)</span><input type="time" id="makeupTime"></label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" data-close="makeupDialog">Cancel</button><button class="primary-btn" type="submit">Save makeup class</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog">
+    <div class="dialog-head"><div><h2 id="detailName"></h2></div><button type="button" class="icon-btn" data-close="detailDialog">×</button></div>
+    <div id="detailBody"></div>
+    <div class="dialog-actions"><button type="button" class="secondary-btn" data-close="detailDialog">Close</button></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
